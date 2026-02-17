@@ -62,6 +62,40 @@ void Unit::showStatus(){
 void Unit::newTurn(){
 	guard_on = false;
 }
+bool Unit::isDead(){
+    return hp <= 0;
+}
+
+void Unit::guard(){
+    guard_on = true;
+}
+
+int Unit::heal(){
+    int heal_amount = rand()%21 + 10;  // 10–30
+    int old_hp = hp;
+
+    hp += heal_amount;
+    if(hp > hpmax) hp = hpmax;
+
+    return hp - old_hp; // amount actually healed
+}
+
+int Unit::beAttacked(int oppatk){
+    int dmg = oppatk - def;
+    if(dmg < 0) dmg = 0;
+
+    if(guard_on){
+        dmg = dmg / 3;
+    }
+
+    hp -= dmg;
+    return dmg;
+}
+
+int Unit::attack(Unit &target){
+    return target.beAttacked(atk);
+}
+
 
 
 
